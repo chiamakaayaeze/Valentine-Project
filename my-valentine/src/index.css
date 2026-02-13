@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap');
+
+:root {
+  --primary: #ff4d6d;
+  --bg: #fff5f7;
+}
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--bg);
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  padding: 2rem;
+  overflow-x: hidden;
+}
+
+.script-font {
+  font-family: 'Pacifico', cursive;
+  color: var(--primary);
+}
+
+/* Countdown Styles */
+.countdown-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  text-align: center;
+}
+
+.timer-display {
+  display: flex;
+  gap: 15px;
+  margin-top: 2rem;
+}
+
+.time-block {
+  background: white;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(255, 77, 109, 0.1);
+}
+
+/* Container for the card - giving it more presence */
+.card-container {
+  perspective: 1200px; /* Increased for a deeper flip effect */
+  width: 300px; /* Slightly wider */
+  height: 400px; /* Taller to feel more substantial */
+  cursor: pointer;
+  margin: 15px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* THE FIX: Using !important to prevent the 'transform: none' override */
+.card-inner.is-flipped {
+  transform: rotateY(180deg) !important;
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px; /* Softer corners */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px; /* Increased padding so it doesn't look thin */
+  box-shadow: 0 12px 24px rgba(255, 77, 109, 0.15); /* Warmer, deeper shadow */
+  box-sizing: border-box;
+}
+
+/* Front Styling: Stationery Look */
+.card-front {
+  background-color: #fffafb; /* Creamy off-white */
+  border: 5px dashed #ffb3c1; /* Thick dashed "stamped" border */
+  color: #ff4d6d;
+  z-index: 2;
+}
+
+.card-front h2 {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.8rem;
+  margin-top: 20px;
+}
+
+/* Back Styling: Solid and Rich */
+.card-back {
+  background: linear-gradient(135deg, #ff4d6d, #c9184a); /* Deeper red-pink */
+  color: white;
+  transform: rotateY(180deg);
+  border: 5px solid #ff758f; /* Solid border for the back */
+}
+
+.card-back h3 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  text-decoration: underline;
+}
+
+.card-back p {
+  font-size: 1.2rem; /* Larger text */
+  line-height: 1.6; /* Better spacing */
+  font-weight: 500;
+}
+
+.emoji-display {
+  font-size: 5rem; /* Larger icons */
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1));
+}
+
+.tap-hint {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.8;
+}
+
+/* Background Hearts */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Stats Section */
+.about-us-section {
+  margin-top: 5rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.glass-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 2rem;
+}
